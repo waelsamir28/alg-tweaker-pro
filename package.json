@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "electron:build": "vite build && electron-builder --win"
+    "electron:build": "vite build && electron-builder --win --publish never"
   },
   "dependencies": {
     "clsx": "2.1.1",
@@ -32,12 +32,15 @@
   "build": {
     "appId": "com.waelsamir28.algtweakerpro",
     "productName": "ALG Tweaker Pro",
+    "publish": null,
     "directories": {
-      "output": "release"
+      "output": "release",
+      "buildResources": "public/images"
     },
     "files": [
       "dist/**/*",
-      "electron/**/*"
+      "electron/**/*",
+      "public/images/icon.png"
     ],
     "win": {
       "target": [
@@ -50,7 +53,7 @@
           "arch": ["x64"]
         }
       ],
-      "icon": "public/images/icon.ico"
+      "icon": "public/images/icon.png"
     }
   }
 }
