@@ -8,15 +8,14 @@ function createWindow() {
     minWidth: 900,
     minHeight: 650,
     title: 'ALG Tweaker Pro',
-    icon: path.join(__dirname, '../public/images/icon.ico'),
-    autoHideMenuBar: true, // إخفاء شريط القوائم العلوي ليظهر كبرنامج ويندوز أصلي
+    icon: path.join(__dirname, '../public/images/icon.png'),
+    autoHideMenuBar: true,
     webPreferences: {
       nodeIntegration: false,
       contextIsolation: true
     }
   });
 
-  // تحميل ملف الواجهة المبني بواسطة Vite
   mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
 }
 
