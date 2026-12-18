@@ -3,7 +3,7 @@ name: Build Windows EXE
 on:
   push:
     branches: [ main ]
-  workflow_dispatch: # يتيح لك تشغيل البناء يدوياً في أي وقت
+  workflow_dispatch:
 
 jobs:
   build-windows:
@@ -21,13 +21,10 @@ jobs:
       - name: 3. Install Dependencies
         run: npm install
 
-      - name: 4. Convert icon.png to Windows icon.ico
-        run: npx png-to-ico public/images/icon.png > public/images/icon.ico
-
-      - name: 5. Build Web App & Package EXE
+      - name: 4. Build Web App & Package EXE
         run: npm run electron:build
 
-      - name: 6. Upload EXE Artifacts
+      - name: 5. Upload EXE Artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ALG-Tweaker-Pro-Windows
